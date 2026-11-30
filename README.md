@@ -55,3 +55,16 @@ Este es un **prototipo académico visual**: el botón de la pantalla de acceso v
 - La estructura y las rutas de los recursos locales se revisaron.
 - El MP4 fue codificado en H.264 a 960 × 540, 24 fps, 8 s, sin audio; usa la imagen de respaldo si el video no carga.
 - Para verificar la tipografía exacta conviene abrir la web publicada con conexión a internet: los ensayos en el entorno se realizaron con la fuente de reserva, porque la navegación a URLs está restringida.
+
+
+## Ajustes de la revisión corre3
+
+- Calendario de los meses octubre, noviembre y diciembre de 2026 con días correctos, selección y episodios de ejemplo claramente identificados.
+- Rangos de **10, 30 y 90 días** en Evolución y Alertas; el gráfico es ilustrativo y cambia al seleccionar otro rango.
+- Pantalla de dispositivos desconectados: «Ver últimos registros» abre una ventana explicativa, y la flecha lleva al calendario. Los estados desconectados se muestran fielmente para P-070, P-034 y P-08.
+- Marcar recibido actualiza el contador y mantiene el estado durante la sesión del navegador (solo datos de muestra).
+- La ficha administrativa usa el código del paciente que se selecciona desde la lista.
+- Se comprueba que el formulario de demostración no avance con los campos vacíos.
+- Fira Sans permanece enlazada con Google Fonts, con sans-serif del sistema como alternativa.
+
+**Limitación importante:** el video muestra el recorrido en pantalla, pero no se obtuvo una transcripción fiable del audio. Los ajustes verificables visualmente se incluyen aquí; las solicitudes narradas exclusivamente por voz todavía requieren verificación humana.

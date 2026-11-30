@@ -55,3 +55,24 @@
  .waiting-profile-body .info-card{margin-top:6px}
  .waiting-profile-page>.assigned{margin-left:-14px;margin-top:-38px}
 }
+
+/* Correcciones 3: estados dinámicos y controles que se recorren en el video. */
+.calendar{grid-template-rows:none;grid-auto-rows:45px}
+.calendar-empty{display:block;border-right:1px solid #a5a9ac;border-bottom:1px solid #a5a9ac;min-height:45px;background:#f8f8f8}
+.calendar-day{padding:12px 8px 0}
+.calendar-day .day-dot{display:none}
+.calendar-day.has-event .day-dot{display:block}
+.calendar-day:not(.has-event){background:#fafafa}
+.calendar-day.selected,.calendar-day:not(.has-event).selected{background:#cbc8e7}
+.calendar-day>strong{font-size:13px;font-weight:600}
+.disconnected-arrow{position:absolute;right:20px;top:17px;display:grid;place-items:center;width:38px;height:38px;color:#f12b14;text-decoration:none}
+.disconnected-arrow .row-arrow{position:static}
+.disconnected-card>div{justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.disconnected-card>div>span{margin:0;flex:1 1 200px;font-weight:400;font-size:13px}
+.last-records{border:0;background:none;text-decoration:underline;text-underline-offset:2px;color:#a2402e;font-size:12px;padding:6px;margin-left:auto}
+.last-records:hover{color:#c32008}
+.form-error{margin:0!important;color:#ae2816!important;font-size:12px!important;line-height:1.35}
+.demo-chart-note{color:#858585!important;font-size:11px!important;text-align:center;margin:2px 0 0!important}
+#trendFrame{max-width:100%}#trendFrame svg{max-width:100%}
+.no-clinical-alerts{font-size:13px;color:#777;margin-top:18px}
+@media(max-width:740px){.calendar{grid-template-rows:none;grid-auto-rows:min(10vw,48px)}.calendar-empty{min-height:0}.calendar-day{padding:5px 3px 0}.calendar-day>strong{font-size:11px}}
