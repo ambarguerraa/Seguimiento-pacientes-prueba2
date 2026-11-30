@@ -1,0 +1,13 @@
+COSAM — NUEVA VERSIÓN PARA GITHUB
+
+1. Descomprime el ZIP.
+2. Abre la carpeta extraída y selecciona TODO su contenido.
+3. En GitHub, en la página principal de tu repositorio, pulsa Add file → Upload files.
+4. Arrastra todos los archivos a la raíz, donde ya está index.html, y confirma cambios.
+5. Verifica GitHub Pages: main / (root).
+6. Abre https://ambarguerraa.github.io/Seguimiento-pacientes-prueba2/
+
+NO HACE FALTA ELIMINAR ARCHIVOS ANTIGUOS AHORA.
+Para cambiar palabras, modifica textos.js.
+
+IMPORTANTE: maqueta de clase; no usar datos clínicos o contraseñas reales.
