@@ -1,0 +1,49 @@
+COSAM V5 — CÓMO PROBAR LA NUEVA VERSIÓN SIN BORRAR NADA
+=====================================================
+
+Esta entrega contiene la MISMA plataforma en dos archivos HTML autónomos:
+- COSAM-V5.html: para PROBARLA sin cambiar la página principal actual.
+- index.html: para SUSTITUIR la portada principal cuando hayas comprobado COSAM-V5.html.
+
+Cada archivo contiene la plataforma completa con sus 11 vistas, los estilos Fira Sans,
+las imágenes y el video de aurora integrados. NO HACE FALTA subir datos.js, app.js,
+styles.css, archivos mp4, imágenes ni otras carpetas.
+
+PASO 1 — PROBAR SIN RIESGO
+1. En tu repositorio ambarguerraa/Seguimiento-pacientes-prueba2, abre main (raíz).
+2. Add file > Upload files.
+3. Sube SOLAMENTE el archivo COSAM-V5.html de esta carpeta.
+4. Confirma los cambios con Commit changes.
+5. Abre esta dirección exacta después de que GitHub Pages publique los cambios:
+   https://ambarguerraa.github.io/Seguimiento-pacientes-prueba2/COSAM-V5.html
+   IMPORTANTE: esta dirección TERMINA en /COSAM-V5.html, NO es la antigua portada /.
+6. Comprueba: INGRESAR -> REGISTRARSE (datos de prueba) -> Panel -> Pacientes.
+   En Pacientes, abre P-024, luego Ver datos recolectados; pincha todos los días.
+   Después abre P-081 y compara los días naranjas con P-024.
+   En Evolución cambia 10/30/90 días y el mes, y pulsa un punto de la gráfica.
+
+PASO 2 — HACER QUE LA DIRECCIÓN PRINCIPAL MUESTRE V5
+1. Después de comprobar la versión de prueba, sube el archivo index.html
+   adjunto a la raíz de main (no dentro de una subcarpeta).
+2. Si GitHub solicita confirmar el reemplazo de index.html, acéptalo.
+3. Cuando GitHub Pages termine, abre:
+   https://ambarguerraa.github.io/Seguimiento-pacientes-prueba2/
+   Si se conserva la versión antigua por caché, haz Ctrl+F5 o añade ?v=5.
+4. NO borres carpetas viejas para probar V5; los archivos nuevos no las usan.
+
+CONTROL DE CALIDAD
+- 11 vistas renderizadas sin errores JavaScript en Chromium.
+- 128 fichas con nombres completamente ficticios distintos.
+- 128 x 365 = 46.720 días simulados comprobados durante 2026.
+- Entre 16 y 21 días naranjas por paciente y mes: 5 a 7 crisis por día naranja.
+- Resto de días: 0 a 2 crisis, también consultables.
+- Gráfica diaria y calendarios leen el mismo historial simulado.
+- Alertas P-024, P-051 y P-083 tienen su fecha y hora dentro del calendario.
+- Filtros de lista de espera revisados (96 con seguimiento), notificaciones,
+  enlaces de ficha y botón Marcar recibido probados.
+- Vistas móviles verificadas a 390 px sin desbordamiento horizontal.
+
+SEGURIDAD
+Es un PROTOTIPO académico: no incluye inicio de sesión real, almacenamiento
+seguro de datos clínicos ni conexión con dispositivos. Nunca agregues datos
+personales reales o contraseñas a un repositorio público.
