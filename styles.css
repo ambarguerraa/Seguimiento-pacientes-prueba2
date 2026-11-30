@@ -76,3 +76,30 @@
 #trendFrame{max-width:100%}#trendFrame svg{max-width:100%}
 .no-clinical-alerts{font-size:13px;color:#777;margin-top:18px}
 @media(max-width:740px){.calendar{grid-template-rows:none;grid-auto-rows:min(10vw,48px)}.calendar-empty{min-height:0}.calendar-day{padding:5px 3px 0}.calendar-day>strong{font-size:11px}}
+
+/* Corrección 4 — calendario por paciente, todos los días y lectura de episodios. */
+.calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:318px;max-width:100%;margin:0 0 4px;text-align:center;color:#7771b8;font-size:11px;font-weight:700}
+.calendar{grid-template-rows:none;grid-auto-rows:46px;width:100%;max-width:400px;}
+.calendar-day{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:4px 5px 3px;cursor:pointer;background:#fafafa;transition:background .16s;}
+.calendar-day.has-event,.calendar-day.has-event:nth-child(2){background:#e6c398;}
+.calendar-day.has-event:hover,.calendar-day.has-event.selected{background:#d49b5e;}
+.calendar-day:not(.has-event):hover,.calendar-day:not(.has-event).selected{background:#cac7e6;}
+.calendar-day>strong{font-weight:650;font-size:13px;line-height:1.1}
+.calendar-day .day-count{align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:16px;padding:1px 3px;border-radius:7px;background:#ffffff91;color:#7568b4;font-size:10px;font-weight:700;line-height:1}
+.calendar-day.has-event .day-count{background:#fff4e0;color:#905018}
+.calendar-day:focus-visible{outline:3px solid #635ab1;outline-offset:-3px;z-index:1}
+.calendar-legend{display:flex;gap:18px;flex-wrap:wrap;width:100%;max-width:400px;margin-top:9px;font-size:11px;color:#626262}
+.calendar-legend>span{display:flex;align-items:center;gap:6px}.calendar-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #b5aaa0}.legend-heavy{background:#e6c398}.legend-ordinary{background:#fafafa}
+.calendar-events{display:block;width:100%;max-width:400px;max-height:280px;overflow:auto;margin:18px 0 0;padding:12px 14px 13px;border:1px solid #d9d7e4;border-radius:17px;background:#f9f8fb}
+.calendar-events h3{margin:0 0 5px;color:#7168b6;font-size:15px;font-weight:700}
+.calendar-events .activity-summary{font-size:12px;margin:0 0 9px;color:#8065a0}
+.crisis-entries{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.crisis-entries li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e8e5ee;border-radius:9px;padding:6px 9px}
+.crisis-entries strong{color:#b47b35;font-size:12px;font-weight:650}.crisis-entries span{font-size:12px;color:#656565}
+.calendar-events .no-episodes{color:#6c6c6c;margin:8px 0 1px;font-size:12px}
+.clinical-alert{display:flex;flex-direction:column;text-decoration:none;background:#fff}
+.clinical-alert:hover{background:#f4f1ff;box-shadow:0 3px 10px #1511440f}
+.clinical-alert>small:last-child{color:#7465b9;text-decoration:underline;margin-top:4px}
+.highlight-focus{outline:3px solid #b1a4dc;outline-offset:4px}
+.no-results:not([hidden]){display:block}
+@media(max-width:740px){.calendar{grid-auto-rows:46px}.calendar-day{padding:4px 3px 2px}.calendar-day>strong{font-size:12px}.calendar-day .day-count{font-size:9px;height:13px;min-width:13px}.calendar-events{max-height:unset}.calendar-weekdays{width:100%}}

@@ -1,70 +1,63 @@
-# COSAM · Prototipo académico · La Reina
+# COSAM · Versión 4 — correcciones del video / calendario coherente
 
-## Versión reconstruida con base en Certamen02labWEB, 13 láminas, y el recorrido visual del video de correcciones
+Prototipo **académico y de demostración** de la Plataforma de monitoreo y seguimiento clínico (La Reina). Implementación en **HTML + CSS + JavaScript puro**, sin Node, Vite, servidor de aplicaciones ni base de datos. Maquetación conservada de las 13 láminas entregadas; tipografía **Fira Sans** enlazada en cada HTML desde Google Fonts (con reserva tipográfica si se abre sin conexión).
 
-**Tecnologías:** HTML, CSS, JavaScript puro (sin React ni Vite). **Tipografía:** Fira Sans, cargada desde Google Fonts (requiere conexión para la fuente; existe una tipografía de reserva). **Visuales:** fondo azul obtenido del PDF, video local animado en bucle de 8 segundos, imagen azul/verde y logotipo extraídos del PDF.
+## Qué cambia en esta versión
 
-Esta entrega fue maquetada tomando como referencia la posición, colores, tipografía, tamaños relativos, jerarquía e interacciones visibles. No es una copia de código del video. **No se pudo transcribir de forma verificable el audio hablado**, así que cualquier corrección exclusivamente oral que no aparezca visualmente deberá contrastarse con una transcripción.
+**Una sola fuente de datos.** `datos.js` define los 128 pacientes ficticios, sus códigos, edades, días de espera, fechas de derivación, CESFAM, estado, equipo asignado, dispositivos, alertas y notificaciones. Las fichas y los listados consultan esos mismos objetos. P-024 siempre es el mismo paciente en Pacientes, Resumen, Evolución, Alertas y Calendario. Lo mismo ocurre con P-081, P-051 y los demás. Ninguna información clínica publicada identifica personas reales.
 
-## Cómo probar en tu computador
+**Totales coherentes.** 128 pacientes en lista de espera, 96 con seguimiento, 10 asignados, 3 dispositivos desconectados, 3 notificaciones y 3 alertas. Los listados contienen todos los registros que anuncian sus contadores (no sólo dos pacientes repetidos).
 
-Descomprime el ZIP y abre `index.html`. Todos los archivos están juntos: **no muevas las imágenes ni el video a otra carpeta**, porque las rutas ya apuntan a esta estructura.
+**Calendario con actividad diaria.** El archivo `datos.js` genera un historial distinto por paciente, mes y fecha durante los 12 meses de 2026. Es seudoaleatorio **con semilla determinista**: al volver a abrir un paciente, el mismo día mantiene sus crisis y horarios, y no se mezclan los registros de otra persona.
 
-Para una vista más realista en VS Code usa la extensión Live Server o ejecuta en esta carpeta `python -m http.server 8000` y abre `http://localhost:8000/`.
+- Cada mes tiene entre **12 y 18 días naranjas** por paciente.
+- Un día **naranja tiene entre 5 y 7 crisis**; ninguno tiene menos de cinco.
+- Los días restantes tienen **0, 1 o 2 crisis**; todos pueden abrirse y muestran un resultado, incluso si no hubo ninguna.
+- Al seleccionar cualquier día aparece **“Actividad durante el día”**, el número de crisis y la lista `Crisis 1 · Hora`, `Crisis 2 · Hora`, etc.
+- El calendario tiene todos los días del mes correcto, incluye febrero de 28 días y muestra el día seleccionado.
+- P-024 y P-081 tienen distribuciones distintas; todos los demás también. Los datos simulados no cambian al recargar el sitio.
+- Los registros de Evolución se calculan desde esta misma fuente; las alertas de ejemplo enlazan a la ficha correspondiente. Dos fechas especiales del prototipo están garantizadas: P-024 el 26/11 y P-083 el 29/11.
 
-## Publicar en GitHub Pages (sin borrar tu repositorio antiguo)
+**Botones y recorridos.** Portada → Acceso (demostrativo) → Panel; Panel → Pacientes, Notificaciones, Dispositivos desconectados; Pacientes → Ficha → Resumen / Evolución / Alertas → Calendario; Alertas → detalles y MARCAR RECIBIDO; Lista de espera → ficha administrativa del paciente elegido. El registro «Recibido» se mantiene sólo durante la sesión del navegador.
 
-La forma más segura para no mezclar archivos de versiones previas es crear un repositorio **nuevo** llamado, por ejemplo, `cosam-diseno-fira`, y subir únicamente todos los archivos de esta carpeta, no la carpeta ni el ZIP. Esto también te deja conservar una copia intacta de la web anterior.
+## Archivo por archivo
 
-En GitHub: **Add file → Upload files**, suelta todos los archivos directamente en la raíz y confirma. Después **Settings → Pages → Deploy from a branch → main → /(root) → Save**. La web se publica en `https://TU-USUARIO.github.io/cosam-diseno-fira/`.
+- `index.html` — inicio con video azul-turquesa en bucle.
+- `login.html` — ingreso de demostración (no autentica realmente).
+- `panel.html` — indicadores y accesos.
+- `pacientes.html` — diez pacientes asignados, buscador, orden, estado.
+- `ficha.html` — ficha de un paciente mediante `?id=P-024`, con tres pestañas.
+- `dispositivos.html` — calendario individual: `?id=P-081&month=12&day=15`.
+- `notificaciones.html` — tres notificaciones con filtros.
+- `desconectados.html` — P-070, P-034 y P-08; estados únicos de dispositivos.
+- `alertas.html` — tres alertas y marcación «recibido».
+- `lista-espera.html` — 128 fichas de lista de espera y 96 con seguimiento.
+- `espera-ficha.html` — ficha administrativa del `id` elegido, con derivación y tiempo que coinciden.
+- `datos.js` — **fuente única y generador de crisis**; editar aquí sólo si cambias datos de muestra.
+- `app.js` — vistas, enlaces y controles interactivos.
+- `styles.css` — todos los estilos, incluida la tipografía Fira Sans.
+- `aurora.mp4`, `aurora-poster.jpg`, `imagen-acceso.png`, `logo-la-reina.png` — medios locales.
 
-Si prefieres mantener el repositorio anterior, puedes subir los archivos del ZIP en la raíz y **reemplazar aquellos con el mismo nombre**. Los archivos viejos que no forman parte de esta entrega no se usan, pero pueden confundir al editarlos; por eso se recomienda un repositorio limpio.
+**Hay 19 archivos en total, incluido este README.** Déjalos todos directamente en el mismo nivel del repositorio de GitHub. No hace falta una subcarpeta `assets`.
 
-## Pantallas
+## Publicar en GitHub Pages sin mezclar versiones
 
-- `index.html`: portada original; video azul/turquesa en bucle y botón ingresar.
-- `login.html`: Bienvenido/a, correo, contraseña, Recordarme, ¿Olvidaste tu contraseña?, Registrarse.
-- `panel.html`: Panel general, 128 pacientes en espera, alertas recientes y métricas 10/03/03.
-- `pacientes.html`: pacientes asignados, buscador y filtros.
-- `ficha.html`: ficha y pestañas Resumen / Evolución / Alertas.
-- `dispositivos.html`: estado Pulsera / Compañero y calendario mensual.
-- `notificaciones.html`: alertas recientes de pacientes por clasificación.
-- `desconectados.html`: lista de dispositivos desconectados.
-- `alertas.html`: alertas urgentes/prioritarias; ver detalles / marcar recibido (local al navegador).
-- `lista-espera.html`: registro, indicadores 128/96, buscador y filtros.
-- `espera-ficha.html`: ficha administrativa de paciente en lista de espera.
+Recomendación: conservar el repositorio anterior intacto y crear uno nuevo (por ejemplo, `cosam-corre4`). En GitHub: **New repository → Public → Create → Add file → Upload files**. Descomprime el ZIP, abre la carpeta, selecciona **los 19 archivos que contiene** y arrástralos, no arrastres el ZIP ni la carpeta que los contiene. Confirma con **Commit changes**. En **Settings → Pages**: `Deploy from a branch`, rama `main`, carpeta `/(root)`, guarda. Cuando finalice la publicación abre **Visit site**.
 
-## Personalización
+No se necesita `npm`, `npm install`, React ni otras dependencias de compilación.
 
-- **Textos y navegación:** `app.js`, cerca de cada función `render...()`.
-- **Colores, tamaño y márgenes:** `styles.css`.
-- **Tipografía:** `Fira Sans` en `styles.css` y enlace a Google Fonts en los HTML.
-- **Fondo animado:** `aurora.mp4` y `aurora-poster.jpg`.
-- **Imagen de acceso:** `imagen-acceso.png`.
-- **Logo:** `logo-la-reina.png`.
+Para probar localmente también puedes abrir `index.html` o ejecutar `python -m http.server 8000` desde la carpeta y visitar `http://localhost:8000`.
 
-## Aviso sobre seguridad y privacidad
+## Verificación realizada
 
-Este es un **prototipo académico visual**: el botón de la pantalla de acceso va al panel sin autenticar, las estadísticas y registros son ficticios y los controles no se conectan a una base de datos. La gestión de alertas cambia solamente la pantalla actual. Para evitar divulgar datos personales en GitHub Pages público, los nombres y números de identidad visibles en el PDF se han sustituido por valores de demostración. No utilices esta versión con datos reales de pacientes ni claves institucionales. Se requeriría autenticación, autorización, registro de auditoría, cifrado y una infraestructura clínica segura antes de cualquier uso real.
+1. Se inspeccionaron los fotogramas del video `corre4.mp4` a intervalos y se utilizaron sus correcciones textuales aportadas en la conversación. El audio hablado **no pudo transcribirse de modo verificable**.
+2. Se validó la sintaxis de `app.js` y `datos.js` con Node.js.
+3. Se renderizaron las 11 pantallas en Chromium mediante inserción local de HTML/CSS/JS (la navegación HTTP local estaba bloqueada por el entorno).
+4. Se comprobó que todas las rutas `href` internas apuntaran a archivos existentes; se corrigió `espera-ficha.html`.
+5. Se probaron calendario (31 y 30 días, febrero de 28), apertura de cada día, estados naranja/blanco, cambio de mes, filtros, búsqueda, orden, pestañas, tendencias y marcas de recepción de alertas.
+6. Auditoría de **46.720 días** (128 pacientes × todos los días de 2026): cero incumplimientos de las cantidades 0–2 / 5–7, cero días sin objeto diario, cero discrepancias entre fecha de derivación y días en espera.
+7. Se comprobó la disposición móvil a 390 px cuando la página se abre inicialmente con ese ancho, sin desbordamiento horizontal en las pantallas principales.
 
-## Verificaciones realizadas
+## Privacidad y alcance
 
-- Las 11 rutas se renderizaron a 1280 × 720 y 390 × 844 mediante Chromium.
-- Cero errores de ejecución JS en esas pruebas; sin desbordamiento horizontal.
-- Se probaron pestañas, buscador, modales, marcado de recibido y calendario.
-- La estructura y las rutas de los recursos locales se revisaron.
-- El MP4 fue codificado en H.264 a 960 × 540, 24 fps, 8 s, sin audio; usa la imagen de respaldo si el video no carga.
-- Para verificar la tipografía exacta conviene abrir la web publicada con conexión a internet: los ensayos en el entorno se realizaron con la fuente de reserva, porque la navegación a URLs está restringida.
-
-
-## Ajustes de la revisión corre3
-
-- Calendario de los meses octubre, noviembre y diciembre de 2026 con días correctos, selección y episodios de ejemplo claramente identificados.
-- Rangos de **10, 30 y 90 días** en Evolución y Alertas; el gráfico es ilustrativo y cambia al seleccionar otro rango.
-- Pantalla de dispositivos desconectados: «Ver últimos registros» abre una ventana explicativa, y la flecha lleva al calendario. Los estados desconectados se muestran fielmente para P-070, P-034 y P-08.
-- Marcar recibido actualiza el contador y mantiene el estado durante la sesión del navegador (solo datos de muestra).
-- La ficha administrativa usa el código del paciente que se selecciona desde la lista.
-- Se comprueba que el formulario de demostración no avance con los campos vacíos.
-- Fira Sans permanece enlazada con Google Fonts, con sans-serif del sistema como alternativa.
-
-**Limitación importante:** el video muestra el recorrido en pantalla, pero no se obtuvo una transcripción fiable del audio. Los ajustes verificables visualmente se incluyen aquí; las solicitudes narradas exclusivamente por voz todavía requieren verificación humana.
+Todo el contenido de pacientes y episodios es **inventado para simular el funcionamiento de la interfaz**. El calendario de diciembre de 2026 está lleno de ejemplos hipotéticos, **no de episodios médicos futuros conocidos**. No utilizar este proyecto para atención de pacientes, monitoreo real, registro de urgencias ni acceso institucional. GitHub Pages aloja contenido estático público: el formulario de acceso **no valida credenciales** y la acción «Marcar recibido» no comunica nada a un servicio médico. Si se quiere convertir en sistema real harán falta backend, gestión de identidad, autorización por roles, almacenamiento seguro, auditoría y una revisión rigurosa de privacidad y seguridad clínica.
