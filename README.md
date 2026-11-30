@@ -1,52 +1,57 @@
-# COSAM La Reina — Plataforma de seguimiento (maqueta web)
+# COSAM · Prototipo académico · La Reina
 
-**Versión actualizada del prototipo visual del Certamen 02 Lab WEB (13 páginas) y recorrido del video de correcciones.**
+## Versión reconstruida con base en Certamen02labWEB, 13 láminas, y el recorrido visual del video de correcciones
 
-## Para subir a tu GitHub sin complicarte
+**Tecnologías:** HTML, CSS, JavaScript puro (sin React ni Vite). **Tipografía:** Fira Sans, cargada desde Google Fonts (requiere conexión para la fuente; existe una tipografía de reserva). **Visuales:** fondo azul obtenido del PDF, video local animado en bucle de 8 segundos, imagen azul/verde y logotipo extraídos del PDF.
 
-1. Descarga `COSAM_WEB_ACTUALIZADA_GITHUB.zip` y haz clic derecho → **Extraer todo**.
-2. Entra a tu repositorio `Seguimiento-pacientes-prueba2`, pestaña **Code/Código**.
-3. Haz clic en **Add file / Agregar archivo → Upload files / Cargar archivos**.
-4. **Abre la carpeta extraída y arrastra TODO lo que hay dentro** a la raíz del repositorio. No arrastres el ZIP cerrado ni la carpeta contenedora. No hay subcarpetas en esta versión.
-5. Confirma mediante **Commit changes / Confirmar cambios**. Si GitHub pide confirmar el reemplazo de archivos con el mismo nombre, acepta.
-6. Comprueba en **Settings → Pages** que la fuente sea **Deploy from a branch**, rama **main**, carpeta **/(root)**.
-7. Tu dirección web: https://ambarguerraa.github.io/Seguimiento-pacientes-prueba2/
+Esta entrega fue maquetada tomando como referencia la posición, colores, tipografía, tamaños relativos, jerarquía e interacciones visibles. No es una copia de código del video. **No se pudo transcribir de forma verificable el audio hablado**, así que cualquier corrección exclusivamente oral que no aparezca visualmente deberá contrastarse con una transcripción.
 
-**No necesitas eliminar archivos anteriores para probar esta versión.** Los archivos con nombres diferentes (`estilos (2).css`, archivos de una carpeta vieja) no interfieren con los archivos que usa el nuevo `index.html`. Podrás hacer limpieza después de comprobar la publicación.
+## Cómo probar en tu computador
 
-## Qué páginas contiene
+Descomprime el ZIP y abre `index.html`. Todos los archivos están juntos: **no muevas las imágenes ni el video a otra carpeta**, porque las rutas ya apuntan a esta estructura.
 
-| Archivo | Pantalla | Referencia |
-|---|---|---|
-| `index.html` | Portada con aurora azul/turquesa en bucle | PDF 1 |
-| `login.html` | Bienvenido/a y entrada demostrativa | PDF 2 |
-| `panel.html` | Panel general, alertas recientes y 3 tarjetas | PDF 3 |
-| `pacientes.html` | Pacientes asignados: buscar y ordenar | PDF 4 |
-| `ficha.html` | Ficha, pestañas Resumen/Evolución/Alertas | PDF 5, 7 y 8 |
-| `dispositivos.html` | Pulsera/Compañero, mes y calendario de crisis | PDF 6 |
-| `notificaciones.html` | Últimas notificaciones y clasificación | PDF 9 |
-| `desconectados.html` | Dispositivos sin conexión y últimos registros | PDF 10 |
-| `alertas.html` | Alertas, Ver detalles y Marcar recibido | PDF 11 |
-| `lista-espera.html` | Lista de espera, búsqueda y filtros | PDF 12 |
-| `espera-ficha.html` | Ficha de paciente en lista de espera | PDF 13 |
+Para una vista más realista en VS Code usa la extensión Live Server o ejecuta en esta carpeta `python -m http.server 8000` y abre `http://localhost:8000/`.
 
-## Editar palabras y colores
+## Publicar en GitHub Pages (sin borrar tu repositorio antiguo)
 
-- **`textos.js`**: edita los títulos y textos principales entre comillas.
-- **`styles.css`**: cambia colores en las variables `:root`, fuentes, tamaños, bordes y disposición.
-- **`app.js`**: contiene las pantallas, datos de ejemplo, enlaces y comportamientos. Si cambias elementos clínicos, mantén datos sintéticos y nunca publiques información real en este repositorio público.
-- **`aurora.mp4` y `aurora-poster.jpg`**: fondo animado y su imagen de respaldo.
-- **`imagen-acceso.webp`**: ilustración azul/verde de la pantalla de entrada.
-- **`logo-la-reina.png`**: marca de La Reina usada en la referencia.
+La forma más segura para no mezclar archivos de versiones previas es crear un repositorio **nuevo** llamado, por ejemplo, `cosam-diseno-fira`, y subir únicamente todos los archivos de esta carpeta, no la carpeta ni el ZIP. Esto también te deja conservar una copia intacta de la web anterior.
 
-### Probar sin publicar
+En GitHub: **Add file → Upload files**, suelta todos los archivos directamente en la raíz y confirma. Después **Settings → Pages → Deploy from a branch → main → /(root) → Save**. La web se publica en `https://TU-USUARIO.github.io/cosam-diseno-fira/`.
 
-Puedes abrir `index.html` directamente en tu navegador. Si el navegador bloquea alguna función del sistema de archivos local, utiliza un servidor estático (`python -m http.server 8000`) y visita http://localhost:8000.
+Si prefieres mantener el repositorio anterior, puedes subir los archivos del ZIP en la raíz y **reemplazar aquellos con el mismo nombre**. Los archivos viejos que no forman parte de esta entrega no se usan, pero pueden confundir al editarlos; por eso se recomienda un repositorio limpio.
 
-## Limitaciones de seguridad (muy importante)
+## Pantallas
 
-Esto es **una maqueta académica de navegación**, no una plataforma clínica de producción. **No existe un servidor, autenticación institucional, base de datos, comunicaciones de dispositivos ni envío de alertas a profesionales**. El botón de acceso lleva al panel de demostración y la confirmación de alertas solo cambia la apariencia en la sesión de ese navegador.
+- `index.html`: portada original; video azul/turquesa en bucle y botón ingresar.
+- `login.html`: Bienvenido/a, correo, contraseña, Recordarme, ¿Olvidaste tu contraseña?, Registrarse.
+- `panel.html`: Panel general, 128 pacientes en espera, alertas recientes y métricas 10/03/03.
+- `pacientes.html`: pacientes asignados, buscador y filtros.
+- `ficha.html`: ficha y pestañas Resumen / Evolución / Alertas.
+- `dispositivos.html`: estado Pulsera / Compañero y calendario mensual.
+- `notificaciones.html`: alertas recientes de pacientes por clasificación.
+- `desconectados.html`: lista de dispositivos desconectados.
+- `alertas.html`: alertas urgentes/prioritarias; ver detalles / marcar recibido (local al navegador).
+- `lista-espera.html`: registro, indicadores 128/96, buscador y filtros.
+- `espera-ficha.html`: ficha administrativa de paciente en lista de espera.
 
-Los identificadores, métricas y episodios son ficticios. Los nombres y RUT de las láminas de referencia fueron sustituidos por indicaciones de demostración para no publicar datos personales en GitHub Pages. No introducir credenciales o antecedentes clínicos reales.
+## Personalización
 
-Para uso médico efectivo se requieren validación de identidades, permisos por rol, API y base de datos seguras, registros de auditoría, integración validada de dispositivos y protocolos clínicos reales.
+- **Textos y navegación:** `app.js`, cerca de cada función `render...()`.
+- **Colores, tamaño y márgenes:** `styles.css`.
+- **Tipografía:** `Fira Sans` en `styles.css` y enlace a Google Fonts en los HTML.
+- **Fondo animado:** `aurora.mp4` y `aurora-poster.jpg`.
+- **Imagen de acceso:** `imagen-acceso.png`.
+- **Logo:** `logo-la-reina.png`.
+
+## Aviso sobre seguridad y privacidad
+
+Este es un **prototipo académico visual**: el botón de la pantalla de acceso va al panel sin autenticar, las estadísticas y registros son ficticios y los controles no se conectan a una base de datos. La gestión de alertas cambia solamente la pantalla actual. Para evitar divulgar datos personales en GitHub Pages público, los nombres y números de identidad visibles en el PDF se han sustituido por valores de demostración. No utilices esta versión con datos reales de pacientes ni claves institucionales. Se requeriría autenticación, autorización, registro de auditoría, cifrado y una infraestructura clínica segura antes de cualquier uso real.
+
+## Verificaciones realizadas
+
+- Las 11 rutas se renderizaron a 1280 × 720 y 390 × 844 mediante Chromium.
+- Cero errores de ejecución JS en esas pruebas; sin desbordamiento horizontal.
+- Se probaron pestañas, buscador, modales, marcado de recibido y calendario.
+- La estructura y las rutas de los recursos locales se revisaron.
+- El MP4 fue codificado en H.264 a 960 × 540, 24 fps, 8 s, sin audio; usa la imagen de respaldo si el video no carga.
+- Para verificar la tipografía exacta conviene abrir la web publicada con conexión a internet: los ensayos en el entorno se realizaron con la fuente de reserva, porque la navegación a URLs está restringida.
